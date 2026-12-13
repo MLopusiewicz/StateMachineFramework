@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 namespace StateMachineFramework.Runtime.Utilities {
     public class TwoWayDictionary<K, V> {
         public Dictionary<K, V> forward = new();
