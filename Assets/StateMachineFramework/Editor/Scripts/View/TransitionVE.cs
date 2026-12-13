@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace StateMachineFramework.View {
-    public class TransitionVE : VisualElement {
+    [UxmlElement]
+    public partial class TransitionVE : VisualElement {
 
         public const string TRANSITION = "transition-anchor";
         public const string TRANSITION_ACTION = "transition-action";
@@ -12,14 +13,6 @@ namespace StateMachineFramework.View {
 
         public const string TRANSITION_ERROR = "transition-error";
 
-
-        public class TransitionFactory : UxmlFactory<TransitionVE, TransitionTraits> { }
-        public class TransitionTraits : UxmlTraits {
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc) {
-                base.Init(ve, bag, cc);
-                var target = ve.Q<TransitionVE>();
-            }
-        }
 
         VisualElement line;
         VisualElement arrow;

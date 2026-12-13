@@ -4,31 +4,17 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace StateMachineFramework.View {
-    public class ViewPortVE : VisualElement {
+    [UxmlElement]
+    public partial class ViewPortVE : VisualElement {
 
         public const string VIEW_PORT = "view-port";
         public const string VIEW_PORT_CONTAINER = "view-port-container";
         public const string VIEW_PORT_GRID = "view-port-grid";
-        public class ViewPortFactory : UxmlFactory<ViewPortVE, ViewPortTraits> { }
-        public class ViewPortTraits : UxmlTraits {
-            public UxmlFloatAttributeDescription zoomMultiplier = new UxmlFloatAttributeDescription() { name = "ZoomMultiplier", defaultValue = 0.5f };
-
-            public UxmlFloatAttributeDescription zoomClampMax = new UxmlFloatAttributeDescription() { name = "ZoomMax", defaultValue = 3f };
-            public UxmlFloatAttributeDescription zoomClampMin = new UxmlFloatAttributeDescription() { name = "ZoomMin", defaultValue = 0.5f };
-
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc) {
-                base.Init(ve, bag, cc);
-                var target = ve.Q<ViewPortVE>();
-                target.ZoomMultiplier = zoomMultiplier.GetValueFromBag(bag, cc);
-                target.ZoomMin = zoomClampMin.GetValueFromBag(bag, cc);
-                target.ZoomMax = zoomClampMax.GetValueFromBag(bag, cc);
-            }
-        }
 
         VisualElement container;
-        public float ZoomMultiplier { get; set; }
-        public float ZoomMin { get; set; }
-        public float ZoomMax { get; set; }
+        [UxmlAttribute] public float ZoomMultiplier { get; set; }
+        [UxmlAttribute] public float ZoomMin { get; set; }
+        [UxmlAttribute] public float ZoomMax { get; set; }
 
         float zoomScale = 1;
         bool isDragging;
@@ -41,7 +27,7 @@ namespace StateMachineFramework.View {
             this.RegisterCallback<WheelEvent>(OnScrolled);
             this.RegisterCallback<MouseDownEvent>(OnMouseDown);
             this.RegisterCallback<MouseMoveEvent>(OnMouseMove);
-            this.RegisterCallback<MouseUpEvent>(OnMouseUp); 
+            this.RegisterCallback<MouseUpEvent>(OnMouseUp);
             this.RegisterCallback<KeyDownEvent>(Recenter, TrickleDown.TrickleDown);
         }
 
@@ -101,7 +87,7 @@ namespace StateMachineFramework.View {
 
         private void OnMouseUp(MouseUpEvent evt) {
             isDragging = false;
-            var offset = new Vector2(grid.transform.position.x % grid.Gap, grid.transform.position.y % grid.Gap);
+            var offset = new Vector2(grid.transform.position.x % grid.GridWidth, grid.transform.position.y % grid.GridWidth);
             grid.transform.position = offset;
         }
         public void Center(Vector2 pos) {

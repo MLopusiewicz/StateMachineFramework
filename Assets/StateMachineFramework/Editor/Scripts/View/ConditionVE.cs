@@ -2,10 +2,10 @@ using System;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
-using static StateMachineFramework.Runtime.ParameterController;
 
 namespace StateMachineFramework.View {
-    public class ConditionVE : VisualElement {
+    [UxmlElement]
+    public partial class ConditionVE : VisualElement {
 
         public const string CONDITION = "condition";
         public const string CONDITION_PARAM_BUTTON = "condition-param-button";
@@ -17,15 +17,7 @@ namespace StateMachineFramework.View {
 
 
         enum boolType { True, False }
-        public class ConditionsFactory : UxmlFactory<ConditionVE, ConditionTraits> { }
-        public class ConditionTraits : UxmlTraits {
-            public UxmlEnumAttributeDescription<ParameterType> paramType = new UxmlEnumAttributeDescription<ParameterType>() { name = "paramType", defaultValue = ParameterType.Float };
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc) {
-                base.Init(ve, bag, cc);
-                var target = ve.Q<ConditionVE>();
-                var pp = paramType.GetValueFromBag(bag, cc);
-            }
-        }
+  
 
         Button parameterButton;
         VisualElement propContainer;

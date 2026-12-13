@@ -1,4 +1,3 @@
-using Codice.Client.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,22 +5,13 @@ using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace StateMachineFramework.View {
-    public class SearchPopupVE : VisualElement {
+    [UxmlElement]
+    public partial class SearchPopupVE : VisualElement {
 
         public const string SEARCH_POPUP = "search-popup";
         public const string SEARCH_POPUP_BAR = "search-popup-bar";
         public const string SEARCH_POPUP_SEPARATOR = "search-popup-separator";
         public const string SEARCH_POPUP_LIST = "search-popup-list";
-
-        public class SearchPopupFactory : UxmlFactory<SearchPopupVE, SearchPopupTraits> { }
-        public class SearchPopupTraits : UxmlTraits {
-            public UxmlStringAttributeDescription entries = new UxmlStringAttributeDescription() { name = "Entries", defaultValue = "a,b,c,d" };
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc) {
-                base.Init(ve, bag, cc);
-                var target = ve.Q<SearchPopupVE>();
-                target.Init(entries.GetValueFromBag(bag, cc).Split(",").ToList());
-            }
-        }
 
         ToolbarSearchField searchBar;
         ListView behaviourList;

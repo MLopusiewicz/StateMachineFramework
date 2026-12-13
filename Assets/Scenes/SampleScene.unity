@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -38,13 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -67,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -148,15 +144,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 13
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
+  m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -200,8 +195,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
-  m_ShadowRadius: 0
+  m_ForceVisible: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &705507995
 Transform:
   m_ObjectHideFlags: 0
@@ -217,179 +216,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &784380248
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 784380250}
-  - component: {fileID: 784380249}
-  m_Layer: 0
-  m_Name: MyObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &784380249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 784380248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3b96bdf9df6dba44aa90741441cf253, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _nodes:
-  - rid: 7027765085610967124
-  - rid: 7027765085610967125
-  - rid: 7027765085610967126
-  - rid: 7027765085610967127
-  _parameters:
-  - rid: 7027765166010007609
-  - rid: 6660633874549702779
-  - rid: 6660633874549702781
-  - rid: 6660633874549702784
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 6660633874549702779
-      type: {class: FloatParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        key: New float
-        value: 0
-    - rid: 6660633874549702781
-      type: {class: TriggerParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        key: New trigger
-        value: 0
-    - rid: 6660633874549702784
-      type: {class: BoolParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        key: New boolean
-        value: 0
-    - rid: 6660633874549702849
-      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        source:
-          rid: 7027765085610967127
-        target:
-          rid: 7027765085610967126
-        conditions: []
-    - rid: 7027765085610967124
-      type: {class: TreeNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        name: Root
-        position: {x: 0, y: 0}
-        behaviours: []
-        _transitions: []
-        nodes:
-        - rid: 7027765085610967126
-        - rid: 7027765085610967127
-        enterPos: {x: -423.83588, y: 352.60257}
-        exitPos: {x: 223.29974, y: 219.84471}
-        anyPos: {x: -215.02979, y: 191.56221}
-    - rid: 7027765085610967125
-      type: {class: SpecialNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        name: Any State
-        position: {x: -215.02979, y: 191.56221}
-        behaviours: []
-        _transitions:
-        - rid: 7027765085610967128
-        canBeTarget: 0
-        canBeSource: 1
-    - rid: 7027765085610967126
-      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        name: Running
-        position: {x: 80.82309, y: 410.90857}
-        behaviours:
-        - rid: 7027765270285123584
-        - rid: 7027765270285123585
-        _transitions: []
-    - rid: 7027765085610967127
-      type: {class: TreeNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        name: Tree
-        position: {x: -188.31403, y: 408.28925}
-        behaviours:
-        - rid: 7027765085610967133
-        - rid: 7027765270285123586
-        _transitions:
-        - rid: 6660633874549702849
-        nodes: []
-        enterPos: {x: 2, y: 259.33334}
-        exitPos: {x: 500, y: 200}
-        anyPos: {x: 0, y: 0}
-    - rid: 7027765085610967128
-      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        source:
-          rid: 7027765085610967125
-        target:
-          rid: 7027765085610967127
-        conditions:
-        - parameter:
-            rid: 7027765085610967138
-          equation:
-            rid: 7027765085610967171
-    - rid: 7027765085610967133
-      type: {class: SomeState, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        referenceToSomething: {fileID: 0}
-        amoutn: 0
-    - rid: 7027765085610967138
-      type: {class: TriggerParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        key: Trigger
-        value: 0
-    - rid: 7027765085610967171
-      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data: 
-    - rid: 7027765166010007609
-      type: {class: IntParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        key: New int
-        value: 46
-    - rid: 7027765270285123584
-      type: {class: SomeState, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        referenceToSomething: {fileID: 0}
-        amoutn: 0
-    - rid: 7027765270285123585
-      type: {class: SomeState, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        referenceToSomething: {fileID: 0}
-        amoutn: 0
-    - rid: 7027765270285123586
-      type: {class: DebugState, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
-      data:
-        referenceToSomething: {fileID: 0}
-        cos: 0
---- !u!4 &784380250
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 784380248}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 28.503695, y: -15.410716, z: -12.139858}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,7 +308,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2091389397
+--- !u!1 &1017609886
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -490,8 +316,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2091389399}
-  - component: {fileID: 2091389398}
+  - component: {fileID: 1017609888}
+  - component: {fileID: 1017609887}
+  - component: {fileID: 1017609889}
+  - component: {fileID: 1017609890}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -499,41 +327,50 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2091389398
+--- !u!114 &1017609887
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2091389397}
+  m_GameObject: {fileID: 1017609886}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e3b96bdf9df6dba44aa90741441cf253, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _nodes:
-  - rid: 7027765252790943778
-  - rid: 7027765252790943779
-  - rid: 9177649446272892928
-  - rid: 9177649446272892932
-  _parameters: []
+  - rid: 6492416204673908762
+  - rid: 6492416204673908763
+  - rid: 6492416204673908764
+  - rid: 6492416204673908769
+  - rid: 6492416204673908773
+  - rid: 6492416204673908784
+  - rid: 7955700559560572928
+  - rid: 7955700559560572929
+  _parameters:
+  - rid: 6492416204673908781
   references:
     version: 2
     RefIds:
-    - rid: 7027765252790943778
+    - rid: 6492416204673908762
       type: {class: TreeNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
         name: Root
         position: {x: 0, y: 0}
         behaviours: []
-        _transitions: []
+        _transitions:
+        - rid: 7955700559560572941
         nodes:
-        - rid: 9177649446272892928
-        - rid: 9177649446272892932
+        - rid: 6492416204673908764
+        - rid: 6492416204673908769
+        - rid: 6492416204673908784
+        - rid: 7955700559560572928
+        - rid: 7955700559560572929
         enterPos: {x: 0, y: 200}
-        exitPos: {x: 254.66669, y: 320.66666}
+        exitPos: {x: 500, y: 200}
         anyPos: {x: 0, y: 0}
-    - rid: 7027765252790943779
+    - rid: 6492416204673908763
       type: {class: SpecialNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
         name: Any State
@@ -542,71 +379,212 @@ MonoBehaviour:
         _transitions: []
         canBeTarget: 0
         canBeSource: 1
-    - rid: 9177649446272892928
+    - rid: 6492416204673908764
       type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
-        name: new node
-        position: {x: 434, y: 141}
+        name: EntryPoint
+        position: {x: 237, y: 260}
         behaviours: []
         _transitions:
-        - rid: 9177649446272892933
-        - rid: 9177649446272892940
-    - rid: 9177649446272892932
+        - rid: 6492416204673908770
+    - rid: 6492416204673908769
       type: {class: TreeNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
         name: new Tree
-        position: {x: 548, y: 307}
+        position: {x: 266, y: 382}
         behaviours: []
         _transitions:
-        - rid: 9177649446272892936
-        nodes: []
+        - rid: 6492416204673908774
+        - rid: 6492416204673908785
+        nodes:
+        - rid: 6492416204673908773
         enterPos: {x: 0, y: 200}
         exitPos: {x: 500, y: 200}
         anyPos: {x: 0, y: 0}
-    - rid: 9177649446272892933
+    - rid: 6492416204673908770
       type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
         source:
-          rid: 9177649446272892928
+          rid: 6492416204673908764
         target:
-          rid: 9177649446272892932
-        conditions: []
-    - rid: 9177649446272892936
+          rid: 6492416204673908769
+        conditions:
+        - parameter:
+            rid: 6492416204673908781
+          equation:
+            rid: 6492416204673908783
+    - rid: 6492416204673908773
+      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: new node
+        position: {x: 258, y: 327}
+        behaviours: []
+        _transitions:
+        - rid: 6492416204673908802
+    - rid: 6492416204673908774
       type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
         source:
-          rid: 9177649446272892932
+          rid: 6492416204673908769
         target:
-          rid: 9177649446272892928
+          rid: 6492416204673908773
         conditions: []
-    - rid: 9177649446272892940
+    - rid: 6492416204673908781
+      type: {class: TriggerParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        key: Next
+        value: 0
+    - rid: 6492416204673908783
+      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data: 
+    - rid: 6492416204673908784
+      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: EEEE
+        position: {x: 506, y: 359}
+        behaviours: []
+        _transitions: []
+    - rid: 6492416204673908785
       type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
       data:
         source:
-          rid: 9177649446272892928
+          rid: 6492416204673908769
         target:
-          rid: 9177649446272892932
+          rid: 6492416204673908784
         conditions: []
---- !u!4 &2091389399
+    - rid: 6492416204673908802
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 6492416204673908773
+        target:
+          rid: 6492416204673908769
+        conditions:
+        - parameter:
+            rid: 6492416204673908781
+          equation:
+            rid: 6492416204673908808
+    - rid: 6492416204673908808
+      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data: 
+    - rid: 7160549999835873465
+      type: {class: SomeState, ns: StateMachineFramework.Runtime, asm: Assembly-CSharp}
+      data:
+        referenceToSomething: {fileID: 1017609886}
+        amoutn: 0
+    - rid: 7160549999835873466
+      type: {class: DebugState, ns: StateMachineFramework.Runtime, asm: Assembly-CSharp}
+      data:
+        referenceToSomething: {fileID: 963194225}
+        cos: 0
+    - rid: 7955700559560572928
+      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: A
+        position: {x: 341, y: 31}
+        behaviours:
+        - rid: 7160549999835873465
+        _transitions:
+        - rid: 7955700559560572930
+    - rid: 7955700559560572929
+      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: B
+        position: {x: 538, y: 48}
+        behaviours:
+        - rid: 7160549999835873466
+        _transitions:
+        - rid: 7955700559560572934
+    - rid: 7955700559560572930
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 7955700559560572928
+        target:
+          rid: 7955700559560572929
+        conditions:
+        - parameter:
+            rid: 6492416204673908781
+          equation:
+            rid: 7955700559560572933
+    - rid: 7955700559560572933
+      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data: 
+    - rid: 7955700559560572934
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 7955700559560572929
+        target:
+          rid: 7955700559560572928
+        conditions:
+        - parameter:
+            rid: 6492416204673908781
+          equation:
+            rid: 7955700559560572940
+    - rid: 7955700559560572940
+      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data: 
+    - rid: 7955700559560572941
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 6492416204673908762
+        target:
+          rid: 7955700559560572928
+        conditions: []
+--- !u!4 &1017609888
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2091389397}
+  m_GameObject: {fileID: 1017609886}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 30.515171, y: -14.962983, z: -7.8629403}
+  m_LocalPosition: {x: 28.503695, y: -15.410716, z: -12.139858}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1017609889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017609886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adcfbe59cfa170040bb55d05a6d024c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Next
+--- !u!114 &1017609890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017609886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc1cc1e4393781843954156897dd8579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentNode:
+    name: 
+    position: {x: 0, y: 0}
+    behaviours: []
+    _transitions: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 963194228}
   - {fileID: 705507995}
-  - {fileID: 784380250}
-  - {fileID: 2091389399}
+  - {fileID: 1017609888}

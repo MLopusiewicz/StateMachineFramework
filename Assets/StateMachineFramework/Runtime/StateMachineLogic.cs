@@ -41,7 +41,10 @@ namespace StateMachineFramework.Runtime {
                     return;
                 }
             }
-            foreach (var node in activeNodes) {
+
+            //goes from most nested
+            for (int i = activeNodes.Count - 1; i >= 0; i--) {
+                var node = activeNodes[i];
 
                 foreach (var transition in node.transitions) {
                     if (transition.target.parent == transition.source)
@@ -60,20 +63,10 @@ namespace StateMachineFramework.Runtime {
                 return;
 
             transitionsBlocked = true;
-            //Reset triggers 
-            foreach (var a in t.conditions) {
-                if (a.parameter is TriggerParameter tp) {
-                    tp.SetValue(false);
-                }
-            }
 
-            transitionCount++;
-            if (transitionCount > transitionsPerFrameTreshhold) {
-                Debug.LogError("[SMF] Transition treshhold per fame exceeded. Moving execution to new frame");
-                overflownTransition = t;
-                transitionsBlocked = false;
+            ResetUsedTriggers(t);
+            if (!Safety(t))
                 return;
-            }
 
             if (t.source == AnyStateNode)
                 t.source = activeNodes[^1];
@@ -81,61 +74,59 @@ namespace StateMachineFramework.Runtime {
             var activeIndex = activeNodes.IndexOf(t.source);
 
             //Exit all children  Bottoms up /\ 
-            for (int i = activeNodes.Count - 1; i >= activeIndex + 1; i--)
+            for (int i = activeNodes.Count - 1; i > activeIndex; i--)
                 ExitNode(activeNodes[i]);
 
-
-
-            bool reentry = activeNodes.Contains(t.target);
-
-            Node commonAncestor = t.source;
-            if (t.source == null)
-                commonAncestor = this.activeNodes[^1];
-            var targetAncestors = SMHelper.GetAncestors(t.target);
-
-            while (!targetAncestors.Contains(commonAncestor)) {
-                ExitNode(commonAncestor);
-                commonAncestor = commonAncestor.parent;
-            }
-
-            int index = targetAncestors.IndexOf(commonAncestor);
-            for (int i = index - 1; i >= 0; i--) {
-                EnterNode(targetAncestors[i]);
-            }
-
-            if (reentry) {
-                ExitNode(t.target);
-                EnterNode(t.target);
-            }
-
+            EnterNode(t.target);
             transitionsBlocked = false;
-            CheckTransitions();
+            return;
+
+            //bool reentry = activeNodes.Contains(t.target);
+
+            //Node commonAncestor = t.source;
+            //if (t.source == null)
+            //    commonAncestor = this.activeNodes[^1];
+            //var targetAncestors = SMHelper.GetAncestors(t.target);
+
+            //while (!targetAncestors.Contains(commonAncestor)) {
+            //    ExitNode(commonAncestor);
+            //    commonAncestor = commonAncestor.parent;
+            //}
+
+            //int index = targetAncestors.IndexOf(commonAncestor);
+            //for (int i = index - 1; i >= 0; i--) {
+            //    EnterNode(targetAncestors[i]);
+            //}
+
+            //if (reentry) {
+            //    ExitNode(t.target);
+            //    EnterNode(t.target);
+            //}
+
+            //transitionsBlocked = false;
+            //CheckTransitions();
 
         }
 
-
         void EnterNode(Node node) {
             node.Enter();
+            activeNodes.Add(node);
             OnNodeEnter?.Invoke(node);
 
-            activeNodes.Add(node);
             var t = GetFirstValid(node);
             if (t != null)
                 Move(t);
             else if (node is TreeNode tree) {
 
             }
-
         }
+
         void ExitNode(Node node) {
             node.Exit();
             activeNodes.Remove(node);
             OnNodeExit?.Invoke(node);
 
         }
-
-
-
 
         public Transition GetFirstValid(Node n) {
             foreach (var a in n.transitions) {
@@ -166,6 +157,26 @@ namespace StateMachineFramework.Runtime {
                 overflownTransition = null;
                 Move(g);
             }
+        }
+
+
+        void ResetUsedTriggers(Transition t) {
+            foreach (var a in t.conditions) {
+                if (a.parameter is TriggerParameter tp) {
+                    tp.SetValue(false);
+                }
+            }
+        }
+
+        bool Safety(Transition t) {
+            transitionCount++;
+            if (transitionCount > transitionsPerFrameTreshhold) {
+                Debug.LogError("[SMF] Transition treshhold per fame exceeded. Moving execution to new frame");
+                overflownTransition = t;
+                transitionsBlocked = false;
+                return false;
+            }
+            return true;
         }
 
     }

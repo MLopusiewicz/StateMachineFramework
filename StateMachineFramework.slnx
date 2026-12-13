@@ -1,0 +1,9 @@
+﻿<Solution>
+  <Project Path="NaughtyAttributes.Test.csproj" />
+  <Project Path="NaughtyAttributes.Core.csproj" />
+  <Project Path="LoneTower.StateMachineFramework.Editor.csproj" />
+  <Project Path="NaughtyAttributes.Editor.csproj" />
+  <Project Path="LoneTower.StateMachineFramework.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="LoneTower.StateMachineFramework.Tests.csproj" />
+</Solution>

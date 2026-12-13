@@ -5,7 +5,8 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace StateMachineFramework.View {
-    public class NodeVE : VisualElement {
+    [UxmlElement]
+    public partial class NodeVE : VisualElement {
 
         public const string NODE = "node";
         public const string NODE_LABEL = "node-label";
@@ -15,25 +16,9 @@ namespace StateMachineFramework.View {
         public const string NODE_SPECIAL_ANY = "node-special-any";
         public const string NODE_SPECIAL_DEFAULT = "node-special-default";
 
-        public class NodeFactory : UxmlFactory<NodeVE, NodeTraits> { }
+        [UxmlAttribute] public Vector2 pos { get; set; } = Vector2.zero;
+        [UxmlAttribute] public string displayName { get; set; } = "displayName";
 
-        public class NodeTraits : UxmlTraits {
-            UxmlIntAttributeDescription xPos = new UxmlIntAttributeDescription() { name = "X" };
-            UxmlIntAttributeDescription yPos = new UxmlIntAttributeDescription() { name = "Y" };
-
-            UxmlStringAttributeDescription nodeName = new UxmlStringAttributeDescription() { name = "displayName" };
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc) {
-                base.Init(ve, bag, cc);
-                var target = ve.Q<NodeVE>();
-                target.pos = new Vector2(xPos.GetValueFromBag(bag, cc), yPos.GetValueFromBag(bag, cc));
-                target.displayName = nodeName.GetValueFromBag(bag, cc);
-                target.data = new Node() { name = target.displayName, position = target.pos };
-                target.Init(target.data);
-            }
-        }
-
-        public Vector2 pos { get; set; }
-        public string displayName { get; set; }
         Label label;
         TextField textField;
         Node data;

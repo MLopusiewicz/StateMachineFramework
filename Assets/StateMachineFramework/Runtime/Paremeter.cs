@@ -84,15 +84,19 @@ namespace StateMachineFramework.Runtime {
     }
 
 
+    [Serializable]
     public class TriggerParameter : Parameter<bool> {
         public TriggerParameter(string name, bool value) : base(name, value) { }
     }
+    [Serializable]
     public class BoolParameter : Parameter<bool> {
         public BoolParameter(string name, bool value) : base(name, value) { }
     }
+    [Serializable]
     public class FloatParameter : Parameter<float> {
         public FloatParameter(string name, float value) : base(name, value) { }
     }
+    [Serializable]
     public class IntParameter : Parameter<int> {
         public IntParameter(string name, int value) : base(name, value) { }
     }

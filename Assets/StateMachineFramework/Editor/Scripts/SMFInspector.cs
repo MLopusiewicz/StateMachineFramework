@@ -27,7 +27,7 @@ namespace StateMachineFramework.Editor {
         void MakeInstance() {
             foreach (var win in TargetSMWindow.windowsList) {
                 if (win.editor.stateMachine) {
-                    if (win.editor.stateMachine.GetInstanceID() == target.GetInstanceID()) {
+                    if (win.editor.stateMachine.GetEntityId() == target.GetEntityId()) {
                         window = win;
                         return;
                     }

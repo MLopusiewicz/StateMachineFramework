@@ -1,12 +1,10 @@
-using Codice.CM.Common;
-using Codice.CM.WorkspaceServer.Tree;
-using System;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace StateMachineFramework.View {
-    public class StateBehaviourVE : VisualElement {
+    [UxmlElement]
+    public partial class StateBehaviourVE : VisualElement {
 
         public const string BEHAVIOUR = "behaviour";
         public const string BEHAVIOUR_HEADER = "behaviour-header";
@@ -16,24 +14,15 @@ namespace StateMachineFramework.View {
         public const string BEHAVIOUR_HEADER_CONTAINER = "behaviour-header-container";
         public const string BEHAVIOUR_PROP_REMOVE = "behaviour-remove-button";
         public const string BEHAVIOUR_DROPDOWN_ARROR = "behaviour-dropdown-arrow";
-        public class StateBehaviourFactory : UxmlFactory<StateBehaviourVE, StateBehaviourTraits> { }
-        public class StateBehaviourTraits : UxmlTraits {
-            public UxmlStringAttributeDescription scriptName = new UxmlStringAttributeDescription() { name = "ScriptName" };
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc) {
-                base.Init(ve, bag, cc);
-                var target = ve.Q<StateBehaviourVE>();
-                target.ScriptName = scriptName.GetValueFromBag(bag, cc);
-                target.header.text = target.ScriptName;
-                target.SetupScriptButton(target.ScriptName);
-            }
-        }
+
 
         Label header;
         VisualElement propertyContainer;
         VisualElement scriptButton;
         VisualElement headerContainer;
         VisualElement dropdownArrow;
-        public string ScriptName { get; set; }
+
+        [UxmlAttribute] public string ScriptName { get; set; } = "ScriptName";
         string path;
         bool displayState = true;
 
@@ -78,7 +67,7 @@ namespace StateMachineFramework.View {
                 var f = new PropertyField(z);
                 f.Bind(z.serializedObject);
                 propertyContainer.Add(f);
-                 
+
             }
         }
 

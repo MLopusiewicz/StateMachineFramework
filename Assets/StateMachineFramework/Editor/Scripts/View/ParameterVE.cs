@@ -5,7 +5,8 @@ using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace StateMachineFramework.View {
-    public class ParameterVE : VisualElement {
+    [UxmlElement]
+    public partial class ParameterVE : VisualElement {
         public const string PARAMETER_NAME_FIELD = "parameter-name-field";
         public const string PARAMETER = "parameter";
         public const string PARAMETER_VALUE = "parameter-value";
