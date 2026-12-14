@@ -12,7 +12,7 @@ public class ParameterTransitionTests {
 
         MakeTransition(0, 2);
         sm.Start();
-        //sm.CheckTransitions();
+
         (param[0] as TriggerParameter).Value = true;
 
         Assert.AreEqual(nodes[3], entryHistory[^1]);

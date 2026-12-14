@@ -110,6 +110,9 @@ namespace StateMachineFramework.Runtime {
             node.Enter();
             OnNodeEnter?.Invoke(node);
 
+            var t = GetFirstValid(node);
+            if (t != null)
+                Move(t);
         }
 
         void ExitNode(Node node) {
