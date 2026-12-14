@@ -6,75 +6,76 @@ namespace StateMachineFramework.Runtime {
     public class StateMachineLogic {
 
         public event Action<Node> OnNodeEnter, OnNodeExit;
-        public List<Node> activeNodes = new();
         public List<Node> nodes;
-
         public Node AnyStateNode => nodes[1];
         public TreeNode RootTree => (TreeNode)nodes[0];
+        public Node activeNode;
 
-        int transitionCount = 0;
-        int transitionsPerFrameTreshhold = 30;
-        Transition overflownTransition;
 
-        bool transitionsBlocked = false;
+        bool updating = false;
+        List<IParameter> dirtyParams = new();
 
         public StateMachineLogic(List<Node> nodes, List<IParameter> parameters) {
             this.nodes = nodes;
             foreach (var a in parameters) {
-                a.OnValueChanged += CheckTransitions;
+                a.OnValueChanged += () => ParameterChanged(a);
             }
 
         }
 
-        public void CheckTransitions() {
-            if (transitionsBlocked)
-                return;
-
-            transitionCount = 0;
-            foreach (var transition in AnyStateNode.transitions) {
-                if (transition.conditions.Count == 0)
-                    continue;
-
-                if (transition.Evaluate()) {
-                    Move(transition);
-                    return;
-                }
+        public void ParameterChanged(IParameter paramChanged) {
+            if (updating) {
+                dirtyParams.Add(paramChanged);
+            } else {
+                CheckTransition(paramChanged);
             }
-            for (int i = activeNodes.Count - 1; i >= 0; i--) {
-                var node = activeNodes[i];
-                foreach (var transition in node.transitions) {
-                    if (transition.target.parent == transition.source)
-                        continue;
+        }
 
-                    if (transition.Evaluate()) {
+
+        public bool CheckTransition(IParameter paramChanged) {
+            foreach (var transition in AnyStateNode.transitions) {
+                if (transition.conditions.Count == 0) //skipping invalidTransitions
+                    continue;
+                else {
+                    if (transition.Evaluate(paramChanged)) {
                         Move(transition);
-                        return;
+                        return true;
                     }
                 }
             }
+
+            foreach (var a in SMHelper.TraverseUpwards(activeNode)) {
+                if (TryMove(a, paramChanged))
+                    return true;
+            }
+            return false;
+        }
+
+        public bool TryMove(Node from, IParameter param) {
+            foreach (var transition in from.transitions) {
+                if (transition.Evaluate(param)) {
+                    Move(transition);
+                    return true;
+                }
+            }
+            return false;
         }
 
         void Move(Transition t) {
-            if (t == null)
-                return;
-
-            transitionsBlocked = true;
-
             ResetUsedTriggers(t);
-            if (!Safety(t))
-                return;
 
             if (t.source == AnyStateNode)
-                t.source = activeNodes[^1];
+                t.source = activeNode;
 
-            var activeIndex = activeNodes.IndexOf(t.source);
+            var commonAncestor = SMHelper.FindCommonAncestor(t.source, t.target);
 
-            //Exit all children  Bottoms up /\ 
-            for (int i = activeNodes.Count - 1; i > activeIndex; i--)
-                ExitNode(activeNodes[i]);
+            foreach (var a in SMHelper.TraverseUpwards(t.target)) {
+                if (a == commonAncestor)
+                    break;
+                ExitNode(a);
+            }
 
             EnterNode(t.target);
-            transitionsBlocked = false;
             return;
 
             //bool reentry = activeNodes.Contains(t.target);
@@ -105,23 +106,15 @@ namespace StateMachineFramework.Runtime {
         }
 
         void EnterNode(Node node) {
+            activeNode = node;
             node.Enter();
-            activeNodes.Add(node);
             OnNodeEnter?.Invoke(node);
 
-            var t = GetFirstValid(node);
-            if (t != null)
-                Move(t);
-            else if (node is TreeNode tree) {
-
-            }
         }
 
         void ExitNode(Node node) {
             node.Exit();
-            activeNodes.Remove(node);
             OnNodeExit?.Invoke(node);
-
         }
 
         public Transition GetFirstValid(Node n) {
@@ -132,29 +125,21 @@ namespace StateMachineFramework.Runtime {
             return null;
         }
 
-        internal void Start() {
-            EnterNode(RootTree);
-        }
-
-        public void EnterState(string state) {
-            transitionCount = 0;
-            foreach (var a in nodes) {
-                if (a.name == state) {
-                    Move(new Transition() { source = AnyStateNode, target = a });
-                    return;
+        public void Awake(GameObject parent) {
+            foreach (var node in nodes) {
+                foreach (var behaviour in node.behaviours) {
+                    behaviour.Awake(parent);
                 }
             }
         }
-
-        public void Update() {
-            if (overflownTransition != null) {
-                transitionCount = 0;
-                var g = overflownTransition;
-                overflownTransition = null;
-                Move(g);
+        public void Start() {
+            foreach (var node in nodes) {
+                foreach (var behaviour in node.behaviours) {
+                    behaviour.Start();
+                }
             }
+            EnterNode(RootTree);
         }
-
 
         void ResetUsedTriggers(Transition t) {
             foreach (var a in t.conditions) {
@@ -164,16 +149,44 @@ namespace StateMachineFramework.Runtime {
             }
         }
 
-        bool Safety(Transition t) {
-            transitionCount++;
-            if (transitionCount > transitionsPerFrameTreshhold) {
-                Debug.LogError("[SMF] Transition treshhold per fame exceeded. Moving execution to new frame");
-                overflownTransition = t;
-                transitionsBlocked = false;
-                return false;
+        public void Update() {
+            updating = true;
+            foreach (var a in SMHelper.TraverseUpwards(activeNode)) {
+                foreach (var behaviour in a.behaviours) {
+                    behaviour.Update();
+                }
             }
-            return true;
+            updating = false;
+            foreach (var param in dirtyParams) {
+                if (CheckTransition(param)) {
+                    dirtyParams.Remove(param);
+                    break;
+                }
+            }
         }
 
+        public void LateUpdate() {
+            updating = true;
+            foreach (var a in SMHelper.TraverseUpwards(activeNode)) {
+                foreach (var behaviour in a.behaviours) {
+                    behaviour.LateUpdate();
+                }
+            }
+            updating = false;
+
+            foreach (var param in dirtyParams) {
+                if (CheckTransition(param)) {
+                    dirtyParams.Remove(param);
+                    break;
+                }
+            }
+        }
+        public void Dispose() {
+            foreach (var node in nodes) {
+                foreach (var behaviour in node.behaviours) {
+                    behaviour.OnDestroy();
+                }
+            }
+        }
     }
 }

@@ -17,6 +17,16 @@ namespace StateMachineFramework.Runtime {
             }
             return true;
         }
+        public bool Evaluate(IParameter paramChanged) {
+            foreach (var condition in conditions) {
+                if (condition.parameter == paramChanged) {
+                    if (condition.Evaluate() == true)
+                        return true;
+                }
+            }
+            return false;
+        }
+
         public override string ToString() {
             return $"{source.name} -> {target.name}";
         }

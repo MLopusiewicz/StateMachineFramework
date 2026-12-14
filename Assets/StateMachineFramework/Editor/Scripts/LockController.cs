@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class LockController : MonoBehaviour {
+public class LockController {
 
     public bool IsLocked { get; private set; }
     Toggle lockToggle;

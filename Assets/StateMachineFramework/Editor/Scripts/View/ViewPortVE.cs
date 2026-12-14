@@ -10,9 +10,9 @@ namespace StateMachineFramework.View {
         public const string VIEW_PORT_GRID = "view-port-grid";
 
         VisualElement container;
-        [UxmlAttribute] public float ZoomMultiplier { get; set; }
-        [UxmlAttribute] public float ZoomMin { get; set; }
-        [UxmlAttribute] public float ZoomMax { get; set; }
+        [UxmlAttribute] public float ZoomMultiplier { get; set; } = 0.01f;
+        [UxmlAttribute] public float ZoomMin { get; set; } = 0.5f;
+        [UxmlAttribute] public float ZoomMax { get; set; } = 2f;
 
         float zoomScale = 1;
         bool isDragging;

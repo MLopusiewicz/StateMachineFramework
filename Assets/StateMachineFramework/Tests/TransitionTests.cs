@@ -58,7 +58,7 @@ public class TransitionTests {
 
         MakeTransition(0, 3);
 
-        sm.CheckTransitions();
+        //sm.CheckTransitions();
         Assert.AreEqual(nodesEntered[0], sm.nodes[1]);
         Assert.AreEqual(nodesEntered[1], sm.nodes[3]);
     }
@@ -69,7 +69,7 @@ public class TransitionTests {
         MakeTransition(0, 3);
         MakeTransition(3, 2);
 
-        sm.CheckTransitions();
+        //sm.CheckTransitions();
         Assert.AreEqual(nodesExited[^2], sm.nodes[3]);
         Assert.AreEqual(nodesExited[^1], sm.nodes[1]);
         Assert.AreEqual(nodesEntered[^1], sm.nodes[2]);
@@ -81,7 +81,7 @@ public class TransitionTests {
         MakeTransition(1, 5);
         MakeTransition(0, 1);
 
-        sm.CheckTransitions();
+        //sm.CheckTransitions();
         Assert.AreEqual(nodesExited[^1], sm.nodes[1]);
         Assert.AreEqual(nodesEntered[^2], sm.nodes[2]);
         Assert.AreEqual(nodesEntered[^1], sm.nodes[5]);

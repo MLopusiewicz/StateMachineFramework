@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5639461266322494832
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4864153256431617292}
+  - component: {fileID: 5989140690861505855}
+  m_Layer: 0
+  m_Name: AnyTransition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4864153256431617292
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5639461266322494832}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.20297, y: 0, z: 19.13157}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5989140690861505855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5639461266322494832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3b96bdf9df6dba44aa90741441cf253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LoneTower.StateMachineFramework::StateMachineFramework.Runtime.StateMachine
+  _nodes:
+  - rid: 7160549999835873876
+  - rid: 7160549999835873877
+  - rid: 7160549999835873878
+  - rid: 7160549999835873879
+  _parameters:
+  - rid: 7160549999835873899
+  - rid: 7160549999835873900
+  references:
+    version: 2
+    RefIds:
+    - rid: 7160549999835873876
+      type: {class: TreeNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: Root
+        position: {x: 0, y: 0}
+        behaviours: []
+        _transitions:
+        - rid: 7160549999835873883
+        nodes:
+        - rid: 7160549999835873878
+        - rid: 7160549999835873879
+        enterPos: {x: 0, y: 200}
+        exitPos: {x: 815, y: 144}
+        anyPos: {x: 251, y: 52}
+    - rid: 7160549999835873877
+      type: {class: SpecialNode, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: Any State
+        position: {x: 0, y: 0}
+        behaviours: []
+        _transitions:
+        - rid: 7160549999835873888
+        - rid: 7160549999835873893
+        canBeTarget: 0
+        canBeSource: 1
+    - rid: 7160549999835873878
+      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: State A
+        position: {x: 205, y: 395}
+        behaviours: []
+        _transitions:
+        - rid: 7160549999835873880
+    - rid: 7160549999835873879
+      type: {class: Node, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        name: State B
+        position: {x: 495, y: 389}
+        behaviours: []
+        _transitions: []
+    - rid: 7160549999835873880
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 7160549999835873878
+        target:
+          rid: 7160549999835873879
+        conditions: []
+    - rid: 7160549999835873883
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 7160549999835873876
+        target:
+          rid: 7160549999835873878
+        conditions: []
+    - rid: 7160549999835873888
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 7160549999835873877
+        target:
+          rid: 7160549999835873878
+        conditions:
+        - parameter:
+            rid: 7160549999835873899
+          equation:
+            rid: 7160549999835873901
+    - rid: 7160549999835873893
+      type: {class: Transition, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        source:
+          rid: 7160549999835873877
+        target:
+          rid: 7160549999835873879
+        conditions:
+        - parameter:
+            rid: 7160549999835873899
+          equation:
+            rid: 7160549999835873902
+    - rid: 7160549999835873899
+      type: {class: TriggerParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        key: State A
+        value: 0
+    - rid: 7160549999835873900
+      type: {class: TriggerParameter, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data:
+        key: State B
+        value: 0
+    - rid: 7160549999835873901
+      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data: 
+    - rid: 7160549999835873902
+      type: {class: TriggerEquation, ns: StateMachineFramework.Runtime, asm: LoneTower.StateMachineFramework}
+      data: 

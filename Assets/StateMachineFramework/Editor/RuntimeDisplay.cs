@@ -3,7 +3,7 @@ namespace StateMachineFramework.Editor {
 
     public class RuntimeDisplay {
         private StateMachineEditor editor;
-        
+
         public RuntimeDisplay(StateMachineEditor editor) {
             this.editor = editor;
 
@@ -26,8 +26,8 @@ namespace StateMachineFramework.Editor {
             }
 
         }
-        private void DepthChanged(TreeNode tree) { 
-            foreach (var a in editor.stateMachine.logic.activeNodes) {
+        private void DepthChanged(TreeNode tree) {
+            foreach (var a in SMHelper.TraverseUpwards(editor.stateMachine.logic.activeNode)) {
                 if (editor.depthPanel.IsInScope(a))
                     editor.nodeView.nodes[a].AddToClassList("active");
             }

@@ -1,15 +1,18 @@
 using NUnit.Framework;
 using StateMachineFramework.Runtime;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class ParameterTransitionTests {
+  
     [Test]
     public void TriggerAnyStateTransition() {
 
         var sm = GetLogic(out var entryHistory, out var exitHistory, out var param);
 
         MakeTransition(0, 2);
-        sm.CheckTransitions();
+        sm.Start();
+        //sm.CheckTransitions();
         (param[0] as TriggerParameter).Value = true;
 
         Assert.AreEqual(nodes[3], entryHistory[^1]);

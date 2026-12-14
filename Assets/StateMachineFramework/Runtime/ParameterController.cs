@@ -15,7 +15,7 @@ namespace StateMachineFramework.Runtime {
         {typeof(IntParameter), ParameterType.Int},
         {typeof(BoolParameter), ParameterType.Bool},
     };
-        List<Action> afterAcheckCallback = new();
+
         public ParameterController(List<IParameter> parameters) {
 
             LUT = new();
