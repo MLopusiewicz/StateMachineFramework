@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 namespace StateMachineFramework.Runtime {
 
@@ -40,9 +41,14 @@ namespace StateMachineFramework.Runtime {
 
         #endregion
 
-
+#if UNITY_EDITOR
         private void OnValidate() {
+            if (UnityEditor.SerializationUtility.HasManagedReferencesWithMissingTypes(this)) {
+                SerializationUtility.ClearAllManagedReferencesWithMissingTypes(this);
+                EditorUtility.SetDirty(this);
+            }
 
+            _nodes.RemoveAll(n => n == null);
             for (int i = 0; i < _nodes.Count; i++) {
                 var a = _nodes[i];
                 if (a == RootTree)
@@ -56,6 +62,7 @@ namespace StateMachineFramework.Runtime {
         }
 
         void ValidateNode(Node n) {
+            
             if (n.parent == null) {
                 Debug.LogWarning($"[SMF] Parentless node {n}, moved to root");
                 n.parent = RootTree;
@@ -76,5 +83,6 @@ namespace StateMachineFramework.Runtime {
                 Debug.LogWarning($"[SMF] Transition {t} has null source or target, removing it.");
             }
         }
+#endif
     }
 }
